@@ -15,12 +15,14 @@ import {
   Sparkles,
   Award,
   BookOpen,
-  Languages
+  Languages,
+  Video
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { cn } from './lib/utils';
 import { Question, QuizSession, Difficulty, TranslationResult, Language, UserStats } from './types';
 import { geminiService } from './services/geminiService';
+import AIMediaMerger from './components/AIMediaMerger';
 
 // --- Components ---
 
@@ -168,7 +170,7 @@ export default function App() {
   const [lang, setLang] = useState<Language>('en');
   const t = translations[lang];
 
-  const [view, setView] = useState<'landing' | 'loading' | 'quiz' | 'result' | 'translator'>('landing');
+  const [view, setView] = useState<'landing' | 'loading' | 'quiz' | 'result' | 'translator' | 'media-merger'>('landing');
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
   const [mode, setMode] = useState<'trainer' | 'exam'>('trainer');
   const [content, setContent] = useState('');
@@ -292,7 +294,14 @@ export default function App() {
       )}
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
     >
-      <div className="flex justify-end mb-4">
+      <div className="flex justify-end mb-4 gap-2">
+        <button
+          onClick={() => setView('media-merger')}
+          className="bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-sm font-bold flex items-center space-x-2 hover:bg-white/10 transition-all"
+        >
+          <Video size={16} className="mr-2" />
+          {lang === 'ar' ? 'دمج الوسائط' : 'Media Merger'}
+        </button>
         <button 
           onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
           className="bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-sm font-bold flex items-center space-x-2 hover:bg-white/10 transition-all"
@@ -301,6 +310,10 @@ export default function App() {
           {lang === 'en' ? 'العربية' : 'English'}
         </button>
       </div>
+
+      {view === 'media-merger' && (
+        <AIMediaMerger />
+      )}
 
       <AnimatePresence mode="wait">
         {/* --- Landing Page --- */}
